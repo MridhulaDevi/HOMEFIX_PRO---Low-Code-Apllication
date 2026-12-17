@@ -451,14 +451,6 @@ may require separate authorization after import.
 
 ---
 
-## Application Preview
-
-[View HomeFix Pro on Zoho Creator](https://creatorapp.zoho.in/mridhuladevi.m.2024.cse_r826/environment/development/homefix-pro#Admin_dashboard)
-
-> Application access may require Zoho authentication
-> and appropriate permissions.
-
----
 
 ## Business Value
 
