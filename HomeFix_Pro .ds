@@ -1,0 +1,2905 @@
+/*
+ * Author       : mridhuladevi.m.2024.cse_r826
+ * Generated on : 05-Nov-2026 15:23:53
+ * Version      : 1.0
+ */
+ application "HomeFix Pro"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Customer
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = text
+				displayname = "Customer Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone
+			(
+    			type = phonenumber
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			City
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Job_Completion
+		{
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Service_Request
+			(
+				type = picklist	
+				displayname = "Service Request"
+				values  = Service_Request.ID
+    			displayformat = [Request_ID]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Work_Notes
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Service_Categories
+		{
+			displayname = "Service Categories"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Base_Charge
+			(
+				displayname = "Base Charge"
+				type = USD
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Category_Name
+			(
+    			type = text
+				displayname = "Category Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Max_Resolution_Hours
+			(
+				type = number
+				displayname = "Max Resolution Hours"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Emergency_Flag
+			(
+				type = checkboxes	
+				values = {"Emergency Flag"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Service_Feedback
+		{
+			displayname = "Service Feedback"
+			success message = "Service Feedback Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Rating
+			(
+				type = picklist
+				maxchar = 100
+				values = {"1","2","3","4","5"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Comments
+			(
+    			type = textarea
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Request
+			(
+				type = picklist	
+				displayname = "Service Request"
+				values  = Service_Request.ID
+    			displayformat = [Request_ID]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer
+			(
+				type = picklist	
+				values  = Customer.ID
+    			displayformat = [Customer_Name]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Technician
+			(
+				type = picklist	
+				values  = Technician_Profile.ID
+    			displayformat = [" " + name.first_name + name.last_name]
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Comments_Sentiment
+			(
+				type = picklist
+				displayname = "Comments Sentiment"
+				maxchar = 100
+	 			row = 1
+	 			column = 1   
+				width = medium
+						AI_Properties
+						(
+									fieldtype = SentimentAnalysis
+									basefield = Comments
+						)
+			)
+			Manager_Review_Required
+			(
+				type = radiobuttons
+				displayname = "Manager Review Required"
+				maxchar = 100
+				values = {"Yes","No"}
+				initial value = "No"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Submitted_On
+			(
+    			type = datetime
+				displayname = "Submitted On"
+				initial value = "${zoho.currentdate}"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Service_Request
+		{
+			displayname = "Service Request"
+			success message = "Service Request Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Request_ID
+			(
+    			type = autonumber
+				displayname = "Request ID"
+				start index = 1001
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			issue_title
+			(
+    			type = text
+				displayname = "Issue Title"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Issue_Description
+			(
+    			type = textarea
+				displayname = "Issue Description"
+				height = 13px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Address1
+			(
+    			type = address
+				displayname = "Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			preferred_visit_date
+			(
+    			type = datetime
+				displayname = "Preferred Visit Date"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Urgency
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Low","Medium","High","Emergency"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			issue_photo
+			(
+    			type = image
+				displayname = "Issue Photo"
+				source  = file
+				aspect ratio = original
+				camera = primary
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Priority_Score
+			(
+				type = number
+				displayname = "Priority Score"
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = picklist
+				maxchar = 100
+				values = {"New","In Progress","Assigned","Completed","Escalated"}
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Customer
+			(
+				type = picklist	
+				values  = Customer.ID
+    			displayformat = [Customer_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Categories
+			(
+				type = picklist	
+				displayname = "Service Categories"
+				values  = Service_Categories.ID
+    			displayformat = [Category_Name]
+				sortorder = ascending
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Due_Time
+			(
+    			type = datetime
+				displayname = "Due_Time "
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			CRM_Case_ID
+			(
+    			type = text
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Assigned_Technician
+			(
+				type = picklist	
+				displayname = "Assigned Technician"
+				values  = Technician_Profile.ID
+    			displayformat = [" " + name.first_name + " " + name.last_name]
+				sortorder = ascending
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Keyword
+			(
+    			type = textarea
+				displayname = "Issue_Keywords (AI)"
+				height = 100px
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+						AI_Properties
+						(
+									fieldtype = KeywordExtractor
+									basefield = Issue_Description
+						)
+			)
+			Object_Detection
+			(
+    			type = textarea
+				displayname = "Photo_Objects (AI)"
+				height = 100px
+				private = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+						AI_Properties
+						(
+									fieldtype = ObjectDetection
+									basefield = issue_photo
+						)
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Technician_Profile
+		{
+			displayname = "Technician Profile"
+			success message = "Technician Profile Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			name
+			(
+    			type = name
+				displayname = "Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			phone_number
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Email1
+			(
+    			type = email
+				displayname = "Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Skill_Category1
+			(
+				type = list	
+				displayname = "Skill Category"
+				values  = Service_Categories.ID
+    			displayformat = [Category_Name]
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Availability
+			(
+				type = radiobuttons
+				maxchar = 100
+				values = {"Available","Busy"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Active_Job_Count1
+			(
+				type = number
+				displayname = "Active Job Count"
+				initial value = 0
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			rating
+			(
+				type = decimal
+				displayname = "Rating"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			created_date
+			(
+    			type = datetime
+				displayname = "Created Date"
+				initial value = "${zoho.currentdate}"
+				timedisplayoptions = "hh:mm:ss"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		list Service_Categories_List
+		{
+			displayName = "Service Categories List"
+			show all rows from Service_Categories    
+			(
+				Category_Name as "Category Name"
+				Base_Charge as "Base Charge"
+				(
+					display = total,average,min,max	
+				)
+				Max_Resolution_Hours as "Max Resolution Hours"
+				(
+					display = total,average,min,max	
+				)
+			)
+			sort by
+			(
+				Category_Name ascending
+			)
+		}
+		list Customer_List
+		{
+			displayName = "Customer List"
+			show all rows from Customer    
+			(
+				Customer_Name as "Customer Name"
+				Phone
+				(
+					displayformat = formattednumber 
+				)
+				Email
+				Address 
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				City
+			)
+		}
+		default list All_Technician_Profiles
+		{
+			displayName = "All Technician Profiles"
+			show all rows from Technician_Profile    
+			(
+				name  as "Name"
+				phone_number as "Phone Number"
+				Email1 as "Email"
+				Skill_Category1 as "Skill Category"
+				Availability
+				Active_Job_Count1 as "Active Job Count"
+				rating as "Rating"
+				created_date as "Created Date"
+			)
+		}
+		default list All_Service_Feedback
+		{
+			displayName = "All Service Feedback"
+			show all rows from Service_Feedback    
+			(
+				Rating
+				Comments
+			)
+		}
+		default list All_Service_Requests
+		{
+			displayName = "All Service Requests"
+			show all rows from Service_Request    
+			(
+				issue_title as "Issue Title"
+				Issue_Description as "Issue Description"
+				Address1  as "Address"
+				preferred_visit_date as "Preferred Visit Date"
+				Urgency
+				issue_photo as "Issue Photo"
+				Priority_Score as "Priority Score"
+				Status
+				Customer
+				Service_Categories as "Service Categories"
+				Due_Time as "Due_Time "
+				CRM_Case_ID
+				Assigned_Technician as "Assigned Technician"
+				Keyword as "Issue_Keywords (AI)"
+				Object_Detection as "Photo_Objects (AI)"
+			)
+		}
+		list Service_Request_Details
+		{
+			displayName = "Service Request Details"
+			show all rows from Service_Request    
+			(
+				Request_ID as "Request ID"
+				issue_title as "Issue Title"
+				Issue_Description as "Issue Description"
+				Address1  as "Address"
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				preferred_visit_date as "Preferred Visit Date"
+				Urgency
+				issue_photo as "Issue Photo"
+				Priority_Score as "Priority Score"
+				Status
+				Customer
+				Service_Categories as "Service Categories"
+				Due_Time as "Due_Time "
+				CRM_Case_ID
+				Assigned_Technician as "Assigned Technician"
+				Keyword as "Issue_Keywords (AI)"
+				Object_Detection as "Photo_Objects (AI)"
+			)
+		}
+		list Emergency_Requests
+		{
+			displayName = "Emergency Requests"
+			show all rows from Service_Request  [Priority_Score == 100]  
+			(
+				Request_ID as "Request ID"
+				issue_title as "Issue Title"
+				Status
+				Priority_Score as "Priority Score"
+				Customer
+				Assigned_Technician as "Assigned Technician"
+				Issue_Description as "Issue Description"
+				Address1  as "Address"
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				preferred_visit_date as "Preferred Visit Date"
+				(
+					displayformat = fulldate
+				)
+				Due_Time as "Due Time"
+				(
+					displayformat = fulldate
+				)
+				Urgency
+				Service_Categories as "Service Categories"
+				issue_photo as "Issue Photo"
+				(
+			dimension = thumbnail
+				)
+			)
+			sort by
+			(
+				Request_ID ascending
+			)
+		}
+		list Open_Requests
+		{
+			displayName = "Open Requests"
+			show all rows from Service_Request  [Status != "Completed"]  
+			(
+				Request_ID as "Request ID"
+				issue_title as "Issue Title"
+				Status
+				Priority_Score as "Priority Score"
+				Customer
+				Assigned_Technician as "Assigned Technician"
+				Issue_Description as "Issue Description"
+				Address1  as "Address"
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				preferred_visit_date as "Preferred Visit Date"
+				(
+					displayformat = fulldate
+				)
+				Due_Time as "Due Time"
+				(
+					displayformat = fulldate
+				)
+				Urgency
+				Service_Categories as "Service Categories"
+				issue_photo as "Issue Photo"
+				(
+			dimension = thumbnail
+				)
+			)
+			sort by
+			(
+				Request_ID ascending
+			)
+		}
+		list Technician_Workload
+		{
+			displayName = "Technician Workload"
+			show all rows from Technician_Profile    
+			(
+				name  as "Name"
+				Email1 as "Email"
+				phone_number as "Phone Number"
+				(
+					displayformat = formattednumber 
+				)
+				Availability
+				Active_Job_Count1 as "Active Job Count"
+				rating as "Rating"
+				Skill_Category1 as "Skill Category"
+				(
+					delimiter = comma
+				)
+				created_date as "Created Date"
+				(
+					displayformat = fulldate
+				)
+			)
+			sort by
+			(
+				name.first_name ascending
+			)
+		}
+		list Escalated_Requests
+		{
+			displayName = "Escalated Requests"
+			show all rows from Service_Request  [Status == "Escalated"]  
+			(
+				Request_ID as "Request ID"
+				issue_title as "Issue Title"
+				Status
+				Priority_Score as "Priority Score"
+				Customer
+				Assigned_Technician as "Assigned Technician"
+				Issue_Description as "Issue Description"
+				Address1  as "Address"
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				preferred_visit_date as "Preferred Visit Date"
+				(
+					displayformat = fulldate
+				)
+				Due_Time as "Due Time"
+				(
+					displayformat = fulldate
+				)
+				Urgency
+				Service_Categories as "Service Categories"
+				issue_photo as "Issue Photo"
+				(
+			dimension = thumbnail
+				)
+			)
+			sort by
+			(
+				Request_ID ascending
+			)
+		}
+		kanban kanban_report
+		{
+			displayName = "kanban_report"
+			show all rows from Service_Request    
+			(
+				Request_ID as "Request ID"
+				issue_title as "Issue Title"
+				Issue_Description as "Issue Description"
+				Address1  as "Address"
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				preferred_visit_date as "Preferred Visit Date"
+				Urgency
+				issue_photo as "Issue Photo"
+				Priority_Score as "Priority Score"
+				Status
+				Customer
+				Service_Categories as "Service Categories"
+				(
+					view = Service_Categories_List
+				)
+				Due_Time as "Due_Time "
+				CRM_Case_ID
+				Assigned_Technician as "Assigned Technician"
+				(
+					view = All_Technician_Profiles
+				)
+				Keyword as "Issue_Keywords (AI)"
+				Object_Detection as "Photo_Objects (AI)"
+			)
+			options
+			(
+	 			display field = Assigned_Technician
+				sort order  = ascending
+	 		)
+		}
+		default list Job_Completion_Report
+		{
+			displayName = "Job_Completion Report"
+			show all rows from Job_Completion    
+			(
+				Service_Request as "Service Request"
+				Work_Notes
+			)
+		}
+	}
+	pages
+	{
+		page Admin_dashboard
+		{
+			displayname = "Admin dashboard"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\twebDeviceConfig='{\"layout\":{\"displayType\":\"card\",\"design\":\"fluid\",\"style\":\"padding-right:0px;padding-top:0px;padding-bottom:0px;padding-left:0px;\"}}'\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<dsp id='html_snippet' elementName='HTML Snippet'\n bgColor=\"#FFFFFF\" \n>\n\t<![CDATA[htmlpage html_snippet()\ncontent\n&lt;%{\n\ttotal = Service_Request.count();\n\tcompleted = Service_Request[Status == &quot;Completed&quot;].count();\n\topenCount = total - completed;\n\tflagged = Service_Feedback[Manager_Review_Required == &quot;Yes&quot;].count();\n\tsum = 0;\n\tn = 0;\n\tfor each  f in Service_Feedback[Rating != null]\n\t{\n\t\tsum = sum + f.Rating.toString().left(1).toLong();\n\t\tn = n + 1;\n\t}\n\tavg = 0;\n\tif(n &gt; 0)\n\t{\n\t\tavg = (sum / n).round(1);\n\t}\n\t%&gt;\n&lt;style&gt;\n  .hf-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}\n  .hf-btn{background:#4a4df0;color:#fff;padding:10px 20px;border-radius:24px;text-decoration:none;font-weight:600}\n  .hf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}\n  .hf-card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,.12)}\n  .hf-card .num{font-size:30px;font-weight:700;margin-top:6px}\n  .hf-warn .num{color:#d93025}\n&lt;/style&gt;\n\n&lt;div class=&quot;hf-actions&quot;&gt;\n  &lt;a class=&quot;hf-btn&quot; href=&quot;#Form:Customer&quot;&gt;New Customer&lt;/a&gt;\n  &lt;a class=&quot;hf-btn&quot; href=&quot;#Form:Service_Request&quot;&gt;New Service Request&lt;/a&gt;\n  &lt;a class=&quot;hf-btn&quot; href=&quot;#Form:Technician_Profile&quot;&gt;Register Technician&lt;/a&gt;\n&lt;/div&gt;\n\n&lt;div class=&quot;hf-kpis&quot;&gt;\n  &lt;div class=&quot;hf-card&quot;&gt;&lt;div&gt;Open Requests&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;&lt;%=openCount%&gt;&lt;/div&gt;&lt;/div&gt;\n  &lt;div class=&quot;hf-card&quot;&gt;&lt;div&gt;Completed&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;&lt;%=completed%&gt;&lt;/div&gt;&lt;/div&gt;\n  &lt;div class=&quot;hf-card&quot;&gt;&lt;div&gt;Average Rating&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;&lt;%=avg%&gt; / 5&lt;/div&gt;&lt;/div&gt;\n  &lt;div class=&quot;hf-card hf-warn&quot;&gt;&lt;div&gt;Needs Manager Review&lt;/div&gt;&lt;div class=&quot;num&quot;&gt;&lt;%=flagged%&gt;&lt;/div&gt;&lt;/div&gt;\n&lt;/div&gt;\n&lt;%\n\n}%&gt;]]>\n</dsp>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<row>\n\t<column\n   \t\t width='34%'\n   \t>\n\t<panel elementName='Panel'\n \n\t\n\ttitle = 'Service Request Count'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\n\t\twidth = '100%'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='50px'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#00AD8C'\n\n    borderColor = '#222326'\n    borderWidth = '0px'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '20px'\n\tmarginRight = '20px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tpadding = '0px'\n\tcolor = '#2D2D2D'\n\tsize = '16px'\n\ttype = 'Form Data'\n\n\tbgColor = '#00AD8C'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#2D2D2D'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Service_Request.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#59DDBB'\n\n    borderColor = '#7CE1C4'\n    borderWidth = '0px'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    borderColor = '#F3482C'\n    borderWidth = '0px'\n\tcolor = '#F3482C'\n\tbgColor = '#3FDBB6'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'users-2-meeting'\n\tsize = '32px'\n\tcornerRadius = '0px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 1'\n \n\t\n\ttitle = 'Service Categories Available'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\n\t\twidth = '100%'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='50px'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#FF614E'\n\n    borderColor = '#222326'\n    borderWidth = '0px'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '20px'\n\tmarginRight = '20px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tpadding = '0px'\n\tcolor = '#2D2D2D'\n\tsize = '16px'\n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#2D2D2D'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Service_Categories.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFA9A3'\n\n    borderColor = '#222326'\n    borderWidth = '0px'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    borderColor = '#4C7DE8'\n    borderWidth = '0px'\n\tcolor = '#4C7DE8'\n\tbgColor = '#FFA0A8'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'ui-1-check-bold'\n\tsize = '32px'\n\tcornerRadius = '0px'\n\ticonType = 'outline'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 2'\n \n\t\n\ttitle = 'Ratings'\n\t\n\t\ttitleColor = '#222326'\n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\n\t\twidth = '100%'\n>\n\t<pr \n\t\t\twidth='fill'\n\t\theight='50px'\n>\n\t<pc \n\t\tpadding = '0px'\n\tbgColor = '#819BEC'\n\n    borderColor = '#4C7DE8'\n    borderWidth = '0px'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '20px'\n\tmarginRight = '20px' \n\tmarginBottom = '0px'\n\tmarginTop = '0px'\n\tpadding = '0px'\n\tcolor = '#2D2D2D'\n\tsize = '16px'\n\ttype = 'Form Data'\n\n\tbgColor = '#819BEC'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#F3F3F3'\n    borderWidth = '0px'\n\n\t  value = 'thisapp.Service_Feedback.Technician.rating.avg'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr><pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#1F58B8'\n\n    borderColor = '#222326'\n    borderWidth = '0px'\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n    \tcornerRadius = '0px'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    borderColor = '#3F3F3F'\n    borderWidth = '0px'\n\tcolor = '#09B24D'\n\tbgColor = 'theme:75'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'education-paper'\n\tsize = '32px'\n\tcornerRadius = '0px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<panel elementName='Panel 6'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#A0D6AA'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n\t\tvAlign = 'middle'\n>\n\t<button \n\t\tmargin = '0px'\n\tpaddingTop = '12px'\n\tpaddingLeft = '15px'\n\tpaddingRight = '15px'\n\tpaddingBottom = '12px'\n\n    action = 'OpenForm'\n\t\tcomponentLinkName = 'Service_Feedback'\n\t\ttarget = 'popup'\n\tcolor = '#FFFFFF'\n\tsize = '16px'\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\ttext ='Give Feedback'\n\t\tbgColor = 'theme'\n\t\tcornerRadius = '60px' \n/>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<chart \n\telementName='Chart'\n\n\t\n\ttitle = 'Status of Cases'\n\t\n\t\ttitleColor = '#222326'\n\ttype = 'Bar'\n\txtitle = 'Status of Cases'\n\tytitle = 'Count'\n\tbgColor = '#FFFFFF'\n\ttheme = 'theme1'\n\tlegendPos = 'center.top'\n\theightType = 'custom'\n\theightValue = '100px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Service_Request'\n\txfield = 'Status'\n\tyfields = 'count:Status'\n/>\n\n</column><column\n   \t\t width='50%'\n   \t>\n\t<row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<chart \n\telementName='Chart 1'\n\n\t\n\ttitle = 'Technicians Available'\n\t\n\t\ttitleColor = '#222326'\n\ttype = 'Pie'\n\txtitle = 'category'\n\tytitle = 'Requests by Category'\n\tbgColor = '#FFFFFF'\n\ttheme = 'theme2'\n\tlegendPos = 'center.top'\n\theightType = 'auto'\n\theightValue = '300px'\n\tappLinkName = 'thisapp'\n\tformLinkName = 'Service_Request'\n\txfield = 'Service_Categories.Category_Name'\n\tyfields = 'sum:Assigned_Technician.Active_Job_Count1'\n/>\n\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\n\ttitle = 'Emergency!!!'\n\t\n\t\ttitleColor = '#222326'\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'kanban_report'\n\t\n\t\tiszreport = 'false'\n\theightType = 'auto'\n\theightValue = '700'\n/>\n</column>\n</row>\n</column>\n</row>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+
+
+		workflow
+		{
+		form
+		{
+			Auto_Assign_Technician as "Auto Assign Technician"
+			{
+				type =  form
+				form = Service_Request
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// Fetch the current service request record
+										serviceRequest = Service_Request[ID == input.ID];
+										// Fetch available technicians in one line
+										availableTechnicians = Technician_Profile[Skill_Category1 == serviceRequest.Service_Categories && Availability == "Available"] sort by Active_Job_Count1;
+										// Initialize assigned flag
+										assignedDone = false;
+										// Iterate through available technicians
+										for each  techRec in availableTechnicians
+										{
+											if(assignedDone == false)
+											{
+												// Mark as assigned
+												assignedDone = true;
+												// Assign technician to service request
+												serviceRequest.Assigned_Technician=techRec.ID;
+												serviceRequest.Status="Assigned";
+												// Calculate new job count
+												newJobCount = ifNull(techRec.Active_Job_Count1,0) + 1;
+												techRec.Active_Job_Count1=newJobCount;
+												// Update availability if job count reaches 10
+												if(newJobCount >= 10)
+												{
+													techRec.Availability="Busy";
+												}
+												// Send email notification to technician
+												sendmail
+												[
+													from :"mridhuladevi29@gmail.com"
+													to :techRec.Email1
+													subject :"New job " + serviceRequest.Request_ID.toString()
+													message :"<p>Dear Technician,</p><p>You have been assigned a new service request.</p><p><strong>Issue Description:</strong> " + input.Issue_Description + "</p><p><strong>Address:</strong> " + input.Address1 + "</p><p><strong>Due Time:</strong> " + input.Due_Time.toString() + "</p><p><a href='https://creatorapp.zoho.in/mridhuladevi.m.2024.cse_r826/environment/development/homefix-pro/#Form:Job_Completion?Service_Request=" + serviceRequest.ID.toString() + "'>Mark job as completed</a></p>"
+												]
+											}
+										}
+										// Log message if no technician was assigned
+										if(assignedDone == false)
+										{
+											info "No available technician for this category.";
+										}
+						)
+					}
+				}
+
+			}
+			Release_Technician_on_Completion as "Release Technician on Completion"
+			{
+				type =  form
+				form = Service_Request
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Status == "Completed" && input.Assigned_Technician != null)
+										{
+											techId = input.Assigned_Technician.toString().toLong();
+											technicianRecord = Technician_Profile[ID == techId];
+											if(technicianRecord != null && technicianRecord.ID != null)
+											{
+												currentCount = ifnull(technicianRecord.Active_Job_Count1,0);
+												if(currentCount > 0)
+												{
+													currentCount = currentCount - 1;
+													technicianRecord.Active_Job_Count1=currentCount;
+												}
+												if(currentCount < 3)
+												{
+													technicianRecord.Availability="Available";
+												}
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Classification_Priority as "Classification_Priority"
+			{
+				type =  form
+				form = Service_Request
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sr = Service_Request[ID == input.ID];
+										desc = sr.Issue_Description.toLowerCase();
+										// ---- Category from keywords (only if the customer left it empty) ----
+										if(sr.Service_Categories == null)
+										{
+											catName = "";
+											if(desc.contains("leak") || desc.contains("pipe") || desc.contains("tap") || desc.contains("water"))
+											{
+												catName = "Plumbing";
+											}
+											else if(desc.contains("fan") || desc.contains("wire") || desc.contains("switch") || desc.contains("light") || desc.contains("spark"))
+											{
+												catName = "Electrical";
+											}
+											else if(desc.contains("cooling") || desc.contains("refrigerator") || desc.contains("air condition") || desc.contains(" ac "))
+											{
+												catName = "AC Service";
+											}
+											else if(desc.contains("door") || desc.contains("lock") || desc.contains("wood") || desc.contains("cabinet"))
+											{
+												catName = "Carpentry";
+											}
+											if(catName != "")
+											{
+												for each  c in Service_Categories[Category_Name == catName]
+												{
+													sr.Service_Categories=c.ID;
+												}
+											}
+										}
+										// ---- Priority score and due hours ----
+										score = 50;
+										hrs = 24;
+										if(sr.Urgency == "Emergency")
+										{
+											score = 100;
+											hrs = 2;
+										}
+										else if(sr.Urgency == "High")
+										{
+											score = 75;
+											hrs = 8;
+										}
+										else if(sr.Urgency == "Medium")
+										{
+											score = 50;
+											hrs = 24;
+										}
+										else if(sr.Urgency == "Low")
+										{
+											score = 25;
+											hrs = 72;
+										}
+										// ---- High-risk keywords raise priority ----
+										if(desc.contains("gas leak") || desc.contains("spark") || desc.contains("shock") || desc.contains("flood") || desc.contains("fire"))
+										{
+											score = 100;
+											hrs = 2;
+										}
+										sr.Priority_Score=score;
+										sr.Due_Time=zoho.currenttime.addHour(hrs);
+										sr.Status="New";
+						)
+					}
+				}
+
+			}
+			CRM_Create as "CRM_Create"
+			{
+				type =  form
+				form = Service_Request
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sr = Service_Request[ID == input.ID];
+										cust = Customer[ID == sr.Customer];
+										crmParams = Map();
+										contactId = "";
+										caseId = "";
+										errMsg = "";
+										try 
+										{
+											found = zoho.crm.searchRecords("Contacts","(Email:equals:" + cust.Email + ")",1,200,crmParams,"crm_conn");
+											if(found.toString().contains("\"id\""))
+											{
+												for each  c in found
+												{
+													if(contactId == "")
+													{
+														contactId = c.get("id");
+													}
+												}
+											}
+											if(contactId == "")
+											{
+												contactMap = Map();
+												contactMap.put("Last_Name",cust.Customer_Name);
+												contactMap.put("Email",cust.Email);
+												contactMap.put("Phone",cust.Phone);
+												contactResp = zoho.crm.createRecord("Contacts",contactMap,crmParams,"crm_conn");
+												newContactId = contactResp.get("id");
+												if(newContactId != null)
+												{
+													contactId = newContactId;
+												}
+												else
+												{
+													errMsg = "CONTACT: " + contactResp.toString();
+												}
+											}
+											if(errMsg == "")
+											{
+												prio = "Low";
+												if(sr.Urgency == "Emergency" || sr.Urgency == "High")
+												{
+													prio = "High";
+												}
+												else if(sr.Urgency == "Medium")
+												{
+													prio = "Medium";
+												}
+												relatedMap = Map();
+												relatedMap.put("id",contactId);
+												caseMap = Map();
+												caseMap.put("Subject","HomeFix Request - " + sr.Request_ID.toString());
+												caseMap.put("Description",sr.Issue_Description);
+												caseMap.put("Status","New");
+												caseMap.put("Case_Origin","Web");
+												caseMap.put("Priority",prio);
+												caseMap.put("Related_To",relatedMap);
+												caseResp = zoho.crm.createRecord("Cases",caseMap,crmParams,"crm_conn");
+												newCaseId = caseResp.get("id");
+												if(newCaseId != null)
+												{
+													caseId = newCaseId;
+												}
+												else
+												{
+													errMsg = "CASE: " + caseResp.toString();
+												}
+											}
+										}catch (e)
+										{
+											errMsg = "EXCEPTION: " + e.toString();
+										}
+										if(caseId != "")
+										{
+											sr.CRM_Case_ID=caseId.toString();
+										}
+										else
+										{
+											msg = errMsg;
+											if(msg.length() > 240)
+											{
+												msg = msg.subString(0,240);
+											}
+											sr.CRM_Case_ID="ERR " + msg;
+										}
+						)
+					}
+				}
+
+			}
+			Mail as "Mail"
+			{
+				type =  form
+				form = Service_Request
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						sendmail
+						(
+							from : "mridhuladevi29@gmail.com"
+							to : "zoho.loginuserid"
+							subject : "Request received"
+							message : "<div><span class=\"highlight\" style=\"background-color:color(srgb 1 1 1 / 0.05)\"><span class=\"colour\" style=\"color:rgb(236, 126, 126)\"><span class=\"font\" style=\"font-family:anthropic-mono, ui-monospace, monospace, &quot;SF Mono&quot;, ui-monospace, Menlo, Consolas, monospace\"><span class=\"size\" style=\"font-size: 14.4px; font-style: normal; font-variant-ligatures: none; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: pre-wrap; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; float: none;\">Hi, we received your service request ${Request_ID}. Current status: ${Status}&nbsp;. We will reach you shortly.</span></span></span></span> <br></div>"
+						)
+					}
+				}
+
+			}
+			CRM_Status_Sync as "CRM_Status_Sync"
+			{
+				type =  form
+				form = Service_Request
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sr = Service_Request[ID == input.ID];
+										caseId = ifnull(sr.CRM_Case_ID,"").toString();
+										crmParams = Map();
+										if(caseId != "" && !caseId.startsWith("ERR"))
+										{
+											crmStatus = ifnull(input.Status,"").toString().trim();
+											if(crmStatus.equalsIgnoreCase("Completed"))
+											{
+												crmStatus = "Closed";
+											}
+											updateMap = Map();
+											updateMap.put("Status",crmStatus);
+											updResp = zoho.crm.updateRecord("Cases",caseId.toLong(),updateMap,crmParams,"crm_conn");
+											info updResp;
+										}
+						)
+					}
+				}
+
+			}
+			Feedback_Request as "Feedback_Request"
+			{
+				type =  form
+				form = Service_Request
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sr = Service_Request[ID == input.ID];
+										if(sr.Status == "Completed")
+										{
+											alreadyGiven = Service_Feedback[Service_Request == input.ID];
+											if(alreadyGiven.count() == 0)
+											{
+												for each  cust in Customer[ID == sr.Customer]
+												{
+													sendmail
+													[
+														from :"mridhuladevi29@gmail.com"
+														to :cust.Email
+														subject :"How did we do? Request " + sr.Request_ID.toString()
+														message :"<p>Hi " + cust.Customer_Name + ",</p><p>Your service request <b>" + sr.Request_ID.toString() + "</b> has been completed. Please rate our service:</p><p><a href='https://creatorapp.zoho.in/mridhuladevi.m.2024.cse_r826/environment/development/homefix-pro/#Form:Service_Feedback'>Give feedback</a></p>"
+													]
+												}
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Feedback_Processing as "Feedback_Processing"
+			{
+				type =  form
+				form = Service_Feedback
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											fb = Service_Feedback[ID == input.ID];
+										sr = Service_Request[ID == input.Service_Request];
+										// Link the feedback to the technician who did the job
+										fb.Technician=sr.Assigned_Technician;
+										// Flag low ratings or negative sentiment for manager review
+										flag = "No";
+										if(input.Rating.toString().toLong() <= 2)
+										{
+											flag = "Yes";
+										}
+										if(ifnull(input.Comments_Sentiment,"") == "Negative")
+										{
+											flag = "Yes";
+										}
+										fb.Manager_Review_Required=flag;
+										// Tell the technician about the feedback
+										for each  tech in Technician_Profile[ID == sr.Assigned_Technician]
+										{
+											sendmail
+											[
+												from :"mridhuladevi29@gmail.com"
+												to :tech.Email1
+												subject :"Customer feedback for request " + sr.Request_ID.toString()
+												message :"<p>You received feedback for request <b>" + sr.Request_ID.toString() + "</b>.</p><p>Rating: " + input.Rating + "</p><p>Comments: " + ifnull(input.Comments,"") + "</p>"
+											]
+										}
+						)
+					}
+				}
+
+			}
+			Technician_email as "Technician email"
+			{
+				type =  form
+				form = Service_Feedback
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											srId = ifnull(input.Service_Request,"").toString();
+										techId = ifnull(input.Technician,"").toString();
+										if(techId != "")
+										{
+											tech = Technician_Profile[ID == techId.toLong()];
+											techEmail = ifnull(tech.Email1,"").toString();
+											if(techEmail != "")
+											{
+												sendmail
+												[
+													from :"mridhuladevi29@gmail.com"
+													to :techEmail
+													subject :"New customer feedback for request " + srId
+													message :"Hi, a customer has reviewed your completed job. Rating: " + ifnull(input.Rating,"").toString() + ". Comments: " + ifnull(input.Comments,"No comments").toString()
+												]
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Job_Completion_status as "Job_Completion status"
+			{
+				type =  form
+				form = Job_Completion
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											sr = Service_Request[ID == input.Service_Request];
+										sr.Status="Completed";
+										// Close the CRM case
+										caseId = ifnull(sr.CRM_Case_ID,"").toString();
+										if(caseId != "" && !caseId.startsWith("ERR"))
+										{
+											crmParams = Map();
+											updateMap = Map();
+											updateMap.put("Status","Closed");
+											zoho.crm.updateRecord("Cases",caseId.toLong(),updateMap,crmParams,"crm_conn");
+										}
+										// Free the technician
+										for each  t in Technician_Profile[ID == sr.Assigned_Technician]
+										{
+											currentCount = ifnull(t.Active_Job_Count1,0);
+											if(currentCount > 0)
+											{
+												t.Active_Job_Count1=currentCount - 1;
+											}
+											t.Availability="Available";
+										}
+										// Send the feedback request to the customer
+										for each  cust in Customer[ID == sr.Customer]
+										{
+											sendmail
+											[
+												from :"mridhuladevi29@gmail.com"
+												to :cust.Email
+												subject :"How did we do? Request " + sr.Request_ID.toString()
+												message :"<p>Hi " + cust.Customer_Name + ",</p><p>Your request <b>" + sr.Request_ID.toString() + "</b> is completed. Please rate our service:</p><p><a href='https://creatorapp.zoho.in/mridhuladevi.m.2024.cse_r826/environment/development/homefix-pro/#Form:Service_Feedback'>Give feedback</a></p>"
+											]
+										}
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			text = "HP"
+			background color = "theme"
+			foreground color = "#ffffff"
+		}
+	}
+
+	connections
+	{
+		crm_conn
+		(
+			displayname = "crm_conn"
+			connector = zohocrm1
+			permissions = {"create_accounts_record","create_campaigns_record","create_cases_record","create_contacts_record","create_deals_record","create_invoices_record","create_leads_record","create_products_record","create_purchase_orders_record","create_quotes_record","create_sales_orders_record","create_solutions_record","create_vendors_record","fetch_accounts_record","fetch_all_accounts_records","fetch_all_campaigns_records","fetch_all_cases_records","fetch_all_contacts_records","fetch_all_deals_records","fetch_all_invoices_records","fetch_all_leads_records","fetch_all_products_records","fetch_all_purchase_orders_records","fetch_all_quotes_records","fetch_all_sales_orders_records","fetch_all_solutions_records","fetch_all_vendors_records","fetch_campaigns_record","fetch_cases_record","fetch_contacts_record","fetch_deals_record","fetch_invoices_record","fetch_leads_record","fetch_products_record","fetch_purchase_orders_record","fetch_quotes_record","fetch_sales_orders_record","fetch_solutions_record","fetch_vendors_record","list_all","search_accounts_record","search_campaigns_record","search_cases_record","search_contacts_record","search_deals_record","search_invoices_record","search_leads_record","search_products_record","search_purchase_orders_record","search_quotes_record","search_sales_orders_record","search_solutions_record","search_vendors_record","sync_accounts_record","sync_campaigns_record","sync_cases_record","sync_contacts_record","sync_deals_record","sync_invoices_record","sync_leads_record","sync_products_record","sync_purchase_orders_record","sync_quotes_record","sync_sales_orders_record","sync_solutions_record","sync_vendors_record","update_accounts_record","update_campaigns_record","update_cases_record","update_contacts_record","update_deals_record","update_invoices_record","update_leads_record","update_products_record","update_purchase_orders_record","update_quotes_record","update_sales_orders_record","update_solutions_record","update_vendors_record"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Customer
+			{
+				label placement = left
+			}
+			form Job_Completion
+			{
+				label placement = left
+			}
+			form Service_Categories
+			{
+				label placement = left
+			}
+			form Service_Feedback
+			{
+				label placement = left
+			}
+			form Service_Request
+			{
+				label placement = left
+			}
+			form Technician_Profile
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report Service_Categories_List
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Category_Name as "Category Name"
+								Base_Charge as "Base Charge"
+								Max_Resolution_Hours as "Max Resolution Hours"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+		     				title = "Service Category Details"
+							fields
+							(
+								Category_Name as "Category Name"
+								Base_Charge as "Base Charge"
+								Max_Resolution_Hours as "Max Resolution Hours"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Customer_List
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Phone
+								Email
+								Address
+								City
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+		     				title = "Customer Details"
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Phone
+								Email
+								Address
+								City
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Technician_Profiles
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								name as "Name"
+								phone_number as "Phone Number"
+								Email1 as "Email"
+								Skill_Category1 as "Skill Category"
+								Availability
+								Active_Job_Count1 as "Active Job Count"
+								rating as "Rating"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								name as "Name"
+								phone_number as "Phone Number"
+								Email1 as "Email"
+								Skill_Category1 as "Skill Category"
+								Availability
+								Active_Job_Count1 as "Active Job Count"
+								rating as "Rating"
+								created_date as "Created Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Service_Feedback
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Rating
+								Comments
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Rating
+								Comments
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Service_Requests
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								issue_title as "Issue Title"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Urgency
+								Customer
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								issue_title as "Issue Title"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Urgency
+								issue_photo as "Issue Photo"
+								Priority_Score as "Priority Score"
+								Status
+								Customer
+								Service_Categories as "Service Categories"
+								Due_Time as "Due_Time "
+								CRM_Case_ID
+								Assigned_Technician as "Assigned Technician"
+								Keyword as "Issue_Keywords (AI)"
+								Object_Detection as "Photo_Objects (AI)"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Service_Request_Details
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Urgency
+								issue_photo as "Issue Photo"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Urgency
+								issue_photo as "Issue Photo"
+								Priority_Score as "Priority Score"
+								Status
+								Customer
+								Service_Categories as "Service Categories"
+								Due_Time as "Due_Time "
+								CRM_Case_ID
+								Assigned_Technician as "Assigned Technician"
+								Keyword as "Issue_Keywords (AI)"
+								Object_Detection as "Photo_Objects (AI)"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Emergency_Requests
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Status
+								Priority_Score as "Priority Score"
+								Customer
+								Assigned_Technician as "Assigned Technician"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						request_details
+						(
+		     				title = "Request Details"
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Status
+								Priority_Score as "Priority Score"
+								Customer
+								Assigned_Technician as "Assigned Technician"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Due_Time as "Due Time"
+								Urgency
+								Service_Categories as "Service Categories"
+								issue_photo as "Issue Photo"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Open_Requests
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Status
+								Priority_Score as "Priority Score"
+								Customer
+								Assigned_Technician as "Assigned Technician"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						request_details
+						(
+		     				title = "Request Details"
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Status
+								Priority_Score as "Priority Score"
+								Customer
+								Assigned_Technician as "Assigned Technician"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Due_Time as "Due Time"
+								Urgency
+								Service_Categories as "Service Categories"
+								issue_photo as "Issue Photo"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Technician_Workload
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								name as "Name"
+								Email1 as "Email"
+								phone_number as "Phone Number"
+								Availability
+								Active_Job_Count1 as "Active Job Count"
+								rating as "Rating"
+								Skill_Category1 as "Skill Category"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						technician_details
+						(
+		     				title = "Technician Details"
+							fields
+							(
+								name as "Name"
+								Email1 as "Email"
+								phone_number as "Phone Number"
+								Availability
+								Active_Job_Count1 as "Active Job Count"
+								rating as "Rating"
+								Skill_Category1 as "Skill Category"
+								created_date as "Created Date"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Escalated_Requests
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Status
+								Priority_Score as "Priority Score"
+								Customer
+								Assigned_Technician as "Assigned Technician"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						request_details
+						(
+		     				title = "Request Details"
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Status
+								Priority_Score as "Priority Score"
+								Customer
+								Assigned_Technician as "Assigned Technician"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Due_Time as "Due Time"
+								Urgency
+								Service_Categories as "Service Categories"
+								issue_photo as "Issue Photo"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report kanban_report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = 1
+							fields
+							(
+								Assigned_Technician as "Assigned Technician"
+								Service_Categories as "Service Categories"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Request_ID as "Request ID"
+								issue_title as "Issue Title"
+								Issue_Description as "Issue Description"
+								Address1 as "Address"
+								preferred_visit_date as "Preferred Visit Date"
+								Urgency
+								issue_photo as "Issue Photo"
+								Priority_Score as "Priority Score"
+								Status
+								Customer
+								Service_Categories as "Service Categories"
+								Due_Time as "Due_Time "
+								CRM_Case_ID
+								Assigned_Technician as "Assigned Technician"
+								Keyword as "Issue_Keywords (AI)"
+								Object_Detection as "Photo_Objects (AI)"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report Job_Completion_Report
+			{
+				quickview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Service_Request as "Service Request"
+								Work_Notes
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Service_Request as "Service Request"
+								Work_Notes
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "tech-desktop"
+
+				section ZC_App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section ZC_Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Technician_Profiles
+				{
+					displayname = "Technician Profiles"
+					icon = "media-1-polaroid-user"
+					form  Technician_Profile
+					{
+						icon = "users-2-man"
+					}
+					report All_Technician_Profiles
+					{
+						icon = "tech-desktop"
+					}
+					report Technician_Workload
+					{
+						icon = "health-doctor"
+					}
+				}
+				section Service_Feedback
+				{
+					displayname = "Service Feedback"
+					icon = "travel-church"
+					form  Service_Feedback
+					{
+						icon = "travel-church"
+					}
+					report All_Service_Feedback
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Service_Requests
+				{
+					displayname = "Service Requests"
+					icon = "business-scale"
+					form  Service_Request
+					{
+						icon = "business-scale"
+					}
+					report All_Service_Requests
+					{
+						icon = "tech-desktop"
+					}
+					report Service_Request_Details
+					{
+						icon = "business-scale"
+					}
+					report Emergency_Requests
+					{
+						icon = "weather-hurricane-45"
+					}
+					report Open_Requests
+					{
+						icon = "shopping-box-3d-67"
+					}
+					report Escalated_Requests
+					{
+						icon = "design-bug"
+					}
+					report kanban_report
+					{
+						icon = "business-scale"
+					}
+				}
+				section Admin_dashboard
+				{
+					displayname = "Admin dashboard"
+					icon = "ui-1-dashboard-half"
+					page Admin_dashboard
+					{
+						icon = "ui-1-dashboard-half"
+					}
+				}
+				section Job_Completion
+				{
+					displayname = "Job_Completion"
+					icon = "tech-desktop"
+					form  Job_Completion
+					{
+						icon = "tech-desktop"
+					}
+					report Job_Completion_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			space Service_Management_Space
+			{
+				displayname = "Service Management"
+				icon = "tech-desktop"
+
+				section Service_Categories_Section
+				{
+					displayname = "Service Categories"
+					icon = "tech-desktop"
+					form  Service_Categories
+					{
+						icon = "tech-desktop"
+					}
+					report Service_Categories_List
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Customer_Management_Section
+				{
+					displayname = "Customer Management"
+					icon = "users-2-woman"
+					form  Customer
+					{
+						icon = "users-2-woman"
+					}
+					report Customer_List
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+					show = {space,section,component}
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Customer
+			{
+				label placement = auto
+			}
+			form Job_Completion
+			{
+				label placement = auto
+			}
+			form Service_Categories
+			{
+				label placement = auto
+			}
+			form Service_Feedback
+			{
+				label placement = auto
+			}
+			form Service_Request
+			{
+				label placement = auto
+			}
+			form Technician_Profile
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = twocolumn
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = chryslerpurple
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Customer
+			{
+				label placement = auto
+			}
+			form Job_Completion
+			{
+				label placement = auto
+			}
+			form Service_Categories
+			{
+				label placement = auto
+			}
+			form Service_Feedback
+			{
+				label placement = auto
+			}
+			form Service_Request
+			{
+				label placement = auto
+			}
+			form Technician_Profile
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = lightred
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
